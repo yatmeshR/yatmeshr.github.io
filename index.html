@@ -1,810 +1,254 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yatmesh Redkar — Software Developer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg:       #0A0A0F;
-    --surface:  #12121C;
-    --surface2: #1A1A28;
-    --border:   #1E1E32;
-    --violet:   #7C3AED;
-    --violet-light: #A855F7;
-    --cyan:     #06B6D4;
-    --cyan-light: #22D3EE;
-    --text:     #F1F5F9;
-    --text-muted: #64748B;
-    --text-dim:   #94A3B8;
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-body:    'Inter', sans-serif;
-    --font-mono:    'JetBrains Mono', monospace;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* ── SCROLLBAR ── */
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--violet); border-radius: 2px; }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1.2rem 6%;
-    background: rgba(10,10,15,0.85);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid transparent;
-    transition: border-color .3s;
-  }
-  nav.scrolled { border-color: var(--border); }
-  .nav-logo {
-    font-family: var(--font-display); font-weight: 700; font-size: 1.4rem;
-    background: linear-gradient(135deg, var(--violet-light), var(--cyan));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    text-decoration: none;
-  }
-  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
-  .nav-links a {
-    font-family: var(--font-body); font-size: .875rem; font-weight: 500;
-    color: var(--text-dim); text-decoration: none; letter-spacing: .02em;
-    transition: color .2s;
-    position: relative;
-  }
-  .nav-links a::after {
-    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
-    background: var(--cyan); transition: width .25s;
-  }
-  .nav-links a:hover { color: var(--text); }
-  .nav-links a:hover::after { width: 100%; }
-  .nav-cta {
-    font-family: var(--font-mono); font-size: .8rem; font-weight: 500;
-    color: var(--cyan); border: 1px solid var(--cyan);
-    padding: .45rem 1.1rem; border-radius: 6px; text-decoration: none;
-    transition: background .2s, color .2s;
-    letter-spacing: .04em;
-  }
-  .nav-cta:hover { background: var(--cyan); color: var(--bg); }
-
-  /* ── HERO ── */
-  #hero {
-    min-height: 100vh;
-    display: flex; align-items: center;
-    position: relative; overflow: hidden;
-    padding: 8rem 6% 4rem;
-  }
-  .hero-mesh {
-    position: absolute; inset: 0; z-index: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 20% 40%, rgba(124,58,237,.18) 0%, transparent 60%),
-      radial-gradient(ellipse 60% 50% at 80% 60%, rgba(6,182,212,.12) 0%, transparent 55%);
-    animation: meshPulse 8s ease-in-out infinite alternate;
-  }
-  @keyframes meshPulse {
-    0%   { opacity: .7; transform: scale(1); }
-    100% { opacity: 1;  transform: scale(1.04); }
-  }
-  .hero-grid {
-    position: absolute; inset: 0; z-index: 0;
-    background-image:
-      linear-gradient(rgba(30,30,50,.35) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(30,30,50,.35) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
-  }
-  .hero-content { position: relative; z-index: 2; max-width: 780px; }
-  .hero-eyebrow {
-    font-family: var(--font-mono); font-size: .8rem; color: var(--cyan);
-    letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.2rem;
-    display: flex; align-items: center; gap: .6rem;
-  }
-  .hero-eyebrow::before {
-    content: ''; display: inline-block; width: 32px; height: 1px; background: var(--cyan);
-  }
-  .hero-name {
-    font-family: var(--font-display); font-weight: 700;
-    font-size: clamp(3rem, 7vw, 5.5rem);
-    line-height: 1.05; letter-spacing: -.02em;
-    color: var(--text);
-    margin-bottom: .5rem;
-  }
-  .hero-name span {
-    background: linear-gradient(135deg, var(--violet-light) 0%, var(--cyan) 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .hero-role {
-    font-family: var(--font-display); font-size: clamp(1.2rem, 3vw, 1.8rem);
-    font-weight: 500; color: var(--text-dim); margin-bottom: 1.6rem;
-    min-height: 2.2rem;
-  }
-  .hero-role .cursor {
-    display: inline-block; width: 3px; height: 1.2em;
-    background: var(--violet-light); margin-left: 3px;
-    vertical-align: text-bottom; animation: blink .75s step-end infinite;
-  }
-  @keyframes blink { 50% { opacity: 0; } }
-  .hero-bio {
-    font-size: 1.05rem; color: var(--text-dim); max-width: 580px;
-    line-height: 1.75; margin-bottom: 2.4rem;
-  }
-  .hero-stats {
-    display: flex; gap: 2.4rem; margin-bottom: 2.8rem; flex-wrap: wrap;
-  }
-  .stat-item { display: flex; flex-direction: column; }
-  .stat-num {
-    font-family: var(--font-mono); font-size: 1.9rem; font-weight: 500;
-    color: var(--text); line-height: 1;
-  }
-  .stat-num span { color: var(--violet-light); }
-  .stat-label { font-size: .78rem; color: var(--text-muted); letter-spacing: .06em; margin-top: .2rem; }
-  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn-primary {
-    font-family: var(--font-display); font-weight: 600; font-size: .95rem;
-    padding: .85rem 2rem; border-radius: 8px;
-    background: linear-gradient(135deg, var(--violet), var(--violet-light));
-    color: #fff; text-decoration: none;
-    box-shadow: 0 0 28px rgba(124,58,237,.35);
-    transition: transform .2s, box-shadow .2s;
-    display: inline-flex; align-items: center; gap: .5rem;
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(124,58,237,.55); }
-  .btn-secondary {
-    font-family: var(--font-display); font-weight: 600; font-size: .95rem;
-    padding: .85rem 2rem; border-radius: 8px;
-    border: 1px solid var(--border); color: var(--text-dim);
-    text-decoration: none; background: var(--surface);
-    transition: border-color .2s, color .2s, transform .2s;
-    display: inline-flex; align-items: center; gap: .5rem;
-  }
-  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
-
-  /* floating code card */
-  .hero-code-card {
-    position: absolute; right: 6%; top: 50%;
-    transform: translateY(-50%);
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; padding: 1.4rem 1.6rem;
-    font-family: var(--font-mono); font-size: .78rem;
-    line-height: 1.8; color: var(--text-dim);
-    box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(124,58,237,.12);
-    max-width: 300px;
-    animation: floatCard 6s ease-in-out infinite;
-    z-index: 2;
-  }
-  @keyframes floatCard {
-    0%, 100% { transform: translateY(-50%) translateY(0); }
-    50%        { transform: translateY(-50%) translateY(-12px); }
-  }
-  .code-line .kw  { color: var(--violet-light); }
-  .code-line .cls { color: var(--cyan); }
-  .code-line .str { color: #86efac; }
-  .code-line .cm  { color: #475569; }
-  .code-dot { display: flex; gap: 6px; margin-bottom: 1rem; }
-  .code-dot span {
-    width: 10px; height: 10px; border-radius: 50%;
-  }
-  .code-dot span:nth-child(1) { background: #FF5F57; }
-  .code-dot span:nth-child(2) { background: #FEBC2E; }
-  .code-dot span:nth-child(3) { background: #28C840; }
-
-  /* ── SECTION COMMONS ── */
-  section { padding: 7rem 6%; }
-  .section-label {
-    font-family: var(--font-mono); font-size: .78rem; color: var(--cyan);
-    letter-spacing: .14em; text-transform: uppercase; margin-bottom: .8rem;
-    display: flex; align-items: center; gap: .6rem;
-  }
-  .section-label::before { content: '//'; color: var(--violet-light); }
-  .section-title {
-    font-family: var(--font-display); font-weight: 700;
-    font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1;
-    letter-spacing: -.02em; margin-bottom: 3.5rem;
-  }
-  .section-title em {
-    font-style: normal;
-    background: linear-gradient(135deg, var(--violet-light), var(--cyan));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-
-  /* reveal animation */
-  .reveal {
-    opacity: 0; transform: translateY(32px);
-    transition: opacity .65s ease, transform .65s ease;
-  }
-  .reveal.visible { opacity: 1; transform: none; }
-
-  /* ── ABOUT ── */
-  #about { background: var(--surface); }
-  .about-grid {
-    display: grid; grid-template-columns: 280px 1fr; gap: 5rem; align-items: center;
-  }
-  .avatar-wrap { position: relative; }
-  .avatar {
-    width: 260px; height: 260px; border-radius: 20px;
-    background: linear-gradient(135deg, var(--surface2), var(--border));
-    border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    position: relative; overflow: hidden;
-  }
-  .avatar::before {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(135deg, rgba(124,58,237,.15), rgba(6,182,212,.1));
-  }
-  .avatar-initials {
-    font-family: var(--font-display); font-weight: 700; font-size: 4rem;
-    background: linear-gradient(135deg, var(--violet-light), var(--cyan));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    position: relative; z-index: 1;
-  }
-  .avatar-glow {
-    position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
-    width: 180px; height: 40px;
-    background: var(--violet); filter: blur(30px); opacity: .4;
-  }
-  .about-text p {
-    font-size: 1.05rem; color: var(--text-dim); line-height: 1.8; margin-bottom: 1.2rem;
-  }
-  .about-text p strong { color: var(--text); }
-  .about-highlights {
-    display: flex; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap;
-  }
-  .highlight-chip {
-    font-family: var(--font-mono); font-size: .8rem;
-    padding: .4rem 1rem; border-radius: 999px;
-    border: 1px solid var(--border); color: var(--text-dim);
-    background: var(--surface2);
-  }
-  .highlight-chip span { color: var(--violet-light); margin-right: .3rem; }
-
-  /* ── SKILLS ── */
-  #skills { background: var(--bg); }
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-  .skill-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 14px; padding: 1.6rem;
-    transition: border-color .25s, transform .25s;
-  }
-  .skill-card:hover { border-color: var(--violet); transform: translateY(-3px); }
-  .skill-card-title {
-    font-family: var(--font-mono); font-size: .78rem; color: var(--cyan);
-    letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1rem;
-  }
-  .skill-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .skill-pill {
-    font-family: var(--font-mono); font-size: .78rem;
-    padding: .3rem .85rem; border-radius: 6px;
-    background: var(--surface2); color: var(--text-dim);
-    border: 1px solid var(--border);
-    transition: border-color .2s, color .2s;
-  }
-  .skill-pill:hover { border-color: var(--violet-light); color: var(--text); }
-  .skill-pill.hot { border-color: rgba(124,58,237,.4); color: var(--violet-light); }
-
-  /* ── EXPERIENCE ── */
-  #experience { background: var(--surface); }
-  .exp-timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
-  .exp-timeline::before {
-    content: ''; position: absolute; left: 11px; top: 10px; bottom: 10px;
-    width: 1px; background: linear-gradient(to bottom, var(--violet), var(--cyan), transparent);
-  }
-  .exp-item { display: grid; grid-template-columns: 24px 1fr; gap: 1.8rem; padding-bottom: 3rem; }
-  .exp-item:last-child { padding-bottom: 0; }
-  .exp-dot {
-    width: 22px; height: 22px; border-radius: 50%; margin-top: 3px;
-    background: var(--bg); border: 2px solid var(--violet);
-    position: relative; z-index: 1; flex-shrink: 0;
-    box-shadow: 0 0 12px rgba(124,58,237,.5);
-  }
-  .exp-dot.cyan { border-color: var(--cyan); box-shadow: 0 0 12px rgba(6,182,212,.4); }
-  .exp-body { }
-  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
-  .exp-role { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--text); }
-  .exp-company { color: var(--violet-light); }
-  .exp-date {
-    font-family: var(--font-mono); font-size: .78rem; color: var(--text-muted);
-    background: var(--surface2); border: 1px solid var(--border);
-    padding: .25rem .8rem; border-radius: 999px; white-space: nowrap;
-  }
-  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
-  .exp-bullets li {
-    font-size: .95rem; color: var(--text-dim); line-height: 1.65;
-    padding-left: 1.2rem; position: relative;
-  }
-  .exp-bullets li::before {
-    content: '▸'; position: absolute; left: 0; color: var(--cyan); font-size: .8rem; top: .15rem;
-  }
-
-  /* ── PROJECTS ── */
-  #projects { background: var(--bg); }
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.8rem; }
-  .project-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 16px; overflow: hidden;
-    transition: transform .3s, border-color .3s, box-shadow .3s;
-    display: flex; flex-direction: column;
-  }
-  .project-card:hover { transform: translateY(-6px); border-color: var(--violet); box-shadow: 0 20px 60px rgba(124,58,237,.18); }
-  .project-card-top {
-    padding: 1.8rem 1.8rem 0;
-    display: flex; justify-content: space-between; align-items: flex-start;
-  }
-  .project-num {
-    font-family: var(--font-mono); font-size: 2.5rem; font-weight: 500;
-    color: var(--border); line-height: 1;
-  }
-  .project-live {
-    font-family: var(--font-mono); font-size: .75rem;
-    color: var(--cyan); border: 1px solid var(--cyan);
-    padding: .25rem .7rem; border-radius: 999px; text-decoration: none;
-    display: flex; align-items: center; gap: .3rem;
-    transition: background .2s, color .2s;
-  }
-  .project-live:hover { background: var(--cyan); color: var(--bg); }
-  .project-live::before { content: '●'; font-size: .5rem; animation: livePulse 2s ease-in-out infinite; }
-  @keyframes livePulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
-  .project-body { padding: 1.2rem 1.8rem 1.8rem; flex: 1; display: flex; flex-direction: column; }
-  .project-name {
-    font-family: var(--font-display); font-weight: 700; font-size: 1.15rem;
-    color: var(--text); margin-bottom: .3rem;
-  }
-  .project-tagline { font-size: .85rem; color: var(--text-muted); margin-bottom: 1.2rem; }
-  .project-bullets { list-style: none; display: flex; flex-direction: column; gap: .55rem; margin-bottom: 1.4rem; flex: 1; }
-  .project-bullets li {
-    font-size: .875rem; color: var(--text-dim); line-height: 1.6;
-    padding-left: 1.1rem; position: relative;
-  }
-  .project-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--violet-light); font-size: .75rem; top: .15rem; }
-  .project-stack { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .stack-tag {
-    font-family: var(--font-mono); font-size: .72rem;
-    padding: .22rem .65rem; border-radius: 5px;
-    background: rgba(124,58,237,.12); color: var(--violet-light);
-    border: 1px solid rgba(124,58,237,.25);
-  }
-
-  /* ── COMMUNITY ── */
-  #community { background: var(--surface); }
-  .community-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-  .community-card {
-    background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 14px; padding: 1.8rem;
-    transition: border-color .25s;
-  }
-  .community-card:hover { border-color: var(--cyan); }
-  .community-icon { font-size: 2rem; margin-bottom: 1rem; }
-  .community-card h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--text); margin-bottom: .5rem; }
-  .community-card p { font-size: .92rem; color: var(--text-dim); line-height: 1.7; }
-
-  /* ── CONTACT ── */
-  #contact { background: var(--bg); text-align: center; }
-  .contact-inner { max-width: 640px; margin: 0 auto; }
-  .contact-inner .section-label { justify-content: center; }
-  .contact-inner .section-title { margin-bottom: 1.2rem; }
-  .contact-sub { font-size: 1.05rem; color: var(--text-dim); margin-bottom: 3rem; line-height: 1.75; }
-  .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
-  .contact-link {
-    display: flex; align-items: center; gap: .6rem;
-    padding: .85rem 1.6rem; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--surface);
-    color: var(--text-dim); text-decoration: none; font-size: .9rem;
-    font-family: var(--font-body); font-weight: 500;
-    transition: border-color .2s, color .2s, transform .2s;
-  }
-  .contact-link:hover { border-color: var(--violet-light); color: var(--text); transform: translateY(-2px); }
-  .contact-link svg { width: 18px; height: 18px; flex-shrink: 0; }
-  .contact-email {
-    font-family: var(--font-mono); font-size: 1.1rem; color: var(--cyan);
-    text-decoration: none; border-bottom: 1px solid transparent;
-    transition: border-color .2s;
-  }
-  .contact-email:hover { border-color: var(--cyan); }
-
-  /* ── FOOTER ── */
-  footer {
-    text-align: center; padding: 2rem; border-top: 1px solid var(--border);
-    font-family: var(--font-mono); font-size: .78rem; color: var(--text-muted);
-  }
-  footer span { color: var(--violet-light); }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 900px) {
-    .hero-code-card { display: none; }
-    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .avatar { width: 160px; height: 160px; }
-    .avatar-initials { font-size: 2.8rem; }
-    .nav-links { display: none; }
-  }
-  @media (max-width: 600px) {
-    section { padding: 5rem 5%; }
-    .hero-stats { gap: 1.5rem; }
-    .projects-grid { grid-template-columns: 1fr; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-  }
-</style>
+<meta name="description" content="Yatmesh Redkar, software developer in Mumbai: Flutter apps, IoT dashboards and Python APIs.">
+<meta name="theme-color" content="#130f22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
+<div id="progress"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
 
-<!-- NAV -->
-<nav id="navbar">
-  <a href="#hero" class="nav-logo">YR</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="mailto:yatmesh2001@gmail.com" class="nav-cta">Hire Me</a>
+<nav>
+  <a class="logo" href="#hero">YR</a>
+  <div class="links">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a class="opt" href="#skills">Skills</a>
+    <a class="opt" href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-mesh"></div>
-  <div class="hero-grid"></div>
-
-  <div class="hero-content">
-    <div class="hero-eyebrow">Software Developer</div>
-    <h1 class="hero-name">Yatmesh<br /><span>Redkar</span></h1>
-    <p class="hero-role" id="typewriter"><span class="cursor"></span></p>
-    <p class="hero-bio">
-      Building production-grade applications across IoT, fintech, and operations domains — from mobile and web interfaces to backend APIs. 3 live products. Shipped end-to-end.
-    </p>
-    <div class="hero-stats">
-      <div class="stat-item">
-        <span class="stat-num">2<span>+</span></span>
-        <span class="stat-label">Years Experience</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">3<span></span></span>
-        <span class="stat-label">Live Platforms</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">46<span></span></span>
-        <span class="stat-label">Feature Modules</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">285<span>+</span></span>
-        <span class="stat-label">API Integrations</span>
+<header id="hero">
+  <div class="stage">
+    <img id="still" alt="" aria-hidden="true">
+    <canvas id="scene" role="img" aria-label="An animated developer desk at sunset overlooking the Mumbai skyline"></canvas>
+    <div class="shade"></div>
+    <div class="intro">
+      <h1 aria-label="Yatmesh Redkar"><span class="word">Yatmesh</span><span class="word">Redkar</span></h1>
+      <p class="role"><span id="typed">Software Developer</span><span class="cursor"></span></p>
+      <div class="actions">
+        <a class="cta" href="#projects">View projects →</a>
+        <a class="ghost" href="https://www.linkedin.com/in/yatmesh-redkar-a66463208" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </div>
-    <div class="hero-actions">
-      <a href="#projects" class="btn-primary">View Projects ↓</a>
-      <a href="https://www.linkedin.com/in/yatmesh-redkar-a66463208" target="_blank" class="btn-secondary">LinkedIn ↗</a>
-    </div>
+    <div class="veil"></div>
+    <div class="flythrough" aria-hidden="true"><p>Building software that<span>actually ships.</span></p></div>
+    <div class="scroll-hint" aria-hidden="true">Scroll to step in</div>
+    <button id="guide" type="button">✦ Ask YR.bot</button>
   </div>
+</header>
 
-  <div class="hero-code-card">
-    <div class="code-dot"><span></span><span></span><span></span></div>
-    <div class="code-line"><span class="kw">class</span> <span class="cls">YatmeshRedkar</span> {</div>
-    <div class="code-line">&nbsp;&nbsp;<span class="kw">final</span> role = <span class="str">'Software Dev'</span>;</div>
-    <div class="code-line">&nbsp;&nbsp;<span class="kw">final</span> exp = <span class="str">'2 years'</span>;</div>
-    <div class="code-line">&nbsp;&nbsp;<span class="kw">final</span> stack = [</div>
-    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">'Flutter'</span>, <span class="str">'Riverpod'</span>,</div>
-    <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">'Dart'</span>, <span class="str">'Python'</span>,</div>
-    <div class="code-line">&nbsp;&nbsp;];</div>
-    <div class="code-line">&nbsp;&nbsp;<span class="cm">// open to opportunities</span></div>
-    <div class="code-line">}</div>
-  </div>
-</section>
+<dialog aria-label="YR.bot">
+  <h3>YR.bot</h3>
+  <p id="reply" aria-live="polite">What would you like to know about Yatmesh?</p>
+  <button type="button" data-topic="projects">Projects</button>
+  <button type="button" data-topic="skills">Skills</button>
+  <button type="button" data-topic="experience">Experience</button>
+  <button type="button" data-topic="contact">Contact</button>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
 
-<!-- ABOUT -->
+<main>
+<div class="marquee" aria-hidden="true"><div class="track"><span>Flutter ✦</span><span>Dart ✦</span><span>Riverpod ✦</span><span>Python ✦</span><span>REST APIs ✦</span><span>WebSockets ✦</span><span>IoT ✦</span><span>Fintech ✦</span><span>Flutter ✦</span><span>Dart ✦</span><span>Riverpod ✦</span><span>Python ✦</span><span>REST APIs ✦</span><span>WebSockets ✦</span><span>IoT ✦</span><span>Fintech ✦</span></div></div>
+
 <section id="about">
-  <div class="section-label reveal">about me</div>
-  <h2 class="section-title reveal">Building software that <em>actually ships</em>.</h2>
-  <div class="about-grid">
-    <div class="avatar-wrap reveal">
-      <div class="avatar">
-        <div class="avatar-initials">YR</div>
+  <div class="wrap">
+    <p class="label reveal">About me</p>
+    <h2 class="reveal">Software that <em>actually ships</em>.</h2>
+    <div class="about-grid">
+      <div class="cube-wrap reveal" aria-hidden="true"><div class="cube"><div class="face">YR<small>DEVELOPER</small></div><div class="face">&lt;/&gt;<small>CLEAN CODE</small></div><div class="face">5<small>PRODUCTS</small></div><div class="face">UI<small>PIXEL PERFECT</small></div><div class="face">API<small>END TO END</small></div><div class="face">⚡<small>SHIPPED</small></div></div></div>
+      <div class="about-text reveal">
+        <p>As a software developer, my primary skill is <strong>ownership</strong>. I don't just build screens — I take a feature from API design to pixel-perfect UI, handle architecture decisions, wire up third-party integrations, and push it to production. I thrive on understanding the full picture of a product, not just my slice of it.</p>
+        <p>Tech choices are just tools. Whether it's <strong>Dart, Python, REST or WebSockets, mobile or web</strong> — I use whatever the problem demands. I've built IoT dashboards with real-time sensor data, fintech platforms with live market feeds, and operations suites with complex role-based workflows. Each one required adapting fast and going deep.</p>
+        <p>I cross into the backend when needed — I've contributed to <strong>Python API development</strong> covering authentication, business logic, validation, and database workflows. That full-stack context makes me a better frontend engineer: I know what the API is doing, so I design around it instead of fighting it.</p>
+        <p>What keeps me going is the craft. Clean architecture, readable code, and interfaces that <strong>just work</strong> — that's the standard I hold myself to on every project.</p>
+        <div class="chips"><span>📍 Mumbai, India</span><span>🎓 B.E. Computer Engineering</span><span>💼 Open to opportunities</span><span>🚀 5 Products</span></div>
       </div>
-      <div class="avatar-glow"></div>
     </div>
-    <div class="about-text reveal">
-      <p>
-        As a software developer, my primary skill is <strong>ownership</strong>. I don't just build screens — I take a feature from API design to pixel-perfect UI, handle architecture decisions, wire up third-party integrations, and push it to production. I thrive on understanding the full picture of a product, not just my slice of it.
-      </p>
-      <p>
-        Tech choices are just tools. Whether it's <strong>Dart, Python, REST or WebSockets, mobile or web</strong> — I use whatever the problem demands. I've built IoT dashboards with real-time sensor data, fintech platforms with live market feeds, and operations suites with complex role-based workflows. Each one required adapting fast and going deep.
-      </p>
-      <p>
-        I cross into the backend when needed — I've contributed to <strong>Python API development</strong> covering authentication, business logic, validation, and database workflows. That full-stack context makes me a better frontend engineer: I know what the API is doing, so I design around it instead of fighting it.
-      </p>
-      <p>
-        What keeps me going is the craft. Clean architecture, readable code, and interfaces that <strong>just work</strong> — that's the standard I hold myself to on every project.
-      </p>
-      <div class="about-highlights">
-        <div class="highlight-chip"><span>📍</span>Mumbai, India</div>
-        <div class="highlight-chip"><span>🎓</span>B.E. Computer Engineering</div>
-        <div class="highlight-chip"><span>💼</span>Open to opportunities</div>
-        <div class="highlight-chip"><span>🚀</span>3 Live Apps</div>
-      </div>
+    <div class="stats">
+      <div class="reveal" style="--d:0ms"><div class="tilt"><b class="pop" data-count="2"><span>2</span>+</b><small class="pop">Years experience</small></div></div>
+      <div class="reveal" style="--d:90ms"><div class="tilt"><b class="pop" data-count="5"><span>5</span></b><small class="pop">Products</small></div></div>
+      <div class="reveal" style="--d:180ms"><div class="tilt"><b class="pop" data-count="46"><span>46</span></b><small class="pop">Feature modules</small></div></div>
+      <div class="reveal" style="--d:270ms"><div class="tilt"><b class="pop" data-count="285"><span>285</span>+</b><small class="pop">API integrations</small></div></div>
     </div>
   </div>
 </section>
 
-<!-- SKILLS -->
 <section id="skills">
-  <div class="section-label reveal">tech stack</div>
-  <h2 class="section-title reveal">What I <em>work with</em></h2>
-  <div class="skills-grid">
-    <div class="skill-card reveal">
-      <div class="skill-card-title">Languages</div>
-      <div class="skill-pills">
-        <span class="skill-pill hot">Dart</span>
-        <span class="skill-pill hot">Python</span>
-        <span class="skill-pill">JavaScript</span>
-        <span class="skill-pill">Java</span>
-        <span class="skill-pill">C</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-card-title">Frameworks & State</div>
-      <div class="skill-pills">
-        <span class="skill-pill hot">Flutter</span>
-        <span class="skill-pill hot">Flutter Web</span>
-        <span class="skill-pill hot">Riverpod</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-card-title">Backend & APIs</div>
-      <div class="skill-pills">
-        <span class="skill-pill hot">REST APIs</span>
-        <span class="skill-pill hot">WebSockets</span>
-        <span class="skill-pill">Node.js</span>
-        <span class="skill-pill">Python APIs</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-card-title">Database</div>
-      <div class="skill-pills">
-        <span class="skill-pill hot">Firebase Firestore</span>
-        <span class="skill-pill">MongoDB</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-card-title">Tools & Integrations</div>
-      <div class="skill-pills">
-        <span class="skill-pill">Git</span>
-        <span class="skill-pill">Figma</span>
-        <span class="skill-pill hot">Razorpay</span>
-        <span class="skill-pill hot">DXF Rendering</span>
-        <span class="skill-pill">Excel/PDF/CSV</span>
-        <span class="skill-pill">Data Visualization</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-card-title">Architecture</div>
-      <div class="skill-pills">
-        <span class="skill-pill hot">Feature-based Structure</span>
-        <span class="skill-pill hot">Repository Pattern</span>
-        <span class="skill-pill">Service Layers</span>
-        <span class="skill-pill">Typed Models</span>
-      </div>
+  <div class="wrap">
+    <p class="label reveal">Tech stack</p>
+    <h2 class="reveal">What I <em>work with</em></h2>
+    <div id="sphere" aria-hidden="true"></div>
+    <div class="skill-grid">
+      <div class="reveal" style="--d:0ms"><div class="tilt">
+        <h3 class="pop">Languages</h3>
+        <div class="pills pop"><span class="hot">Dart</span><span class="hot">Python</span><span>PHP</span><span>JavaScript</span><span>Java</span><span>C</span></div>
+      </div></div>
+      <div class="reveal" style="--d:90ms"><div class="tilt">
+        <h3 class="pop">Frameworks & State</h3>
+        <div class="pills pop"><span class="hot">Flutter</span><span class="hot">Flutter Web</span><span class="hot">Riverpod</span><span>CodeIgniter</span><span>FastAPI</span><span>Flask</span></div>
+      </div></div>
+      <div class="reveal" style="--d:180ms"><div class="tilt">
+        <h3 class="pop">Backend & APIs</h3>
+        <div class="pills pop"><span class="hot">REST APIs</span><span class="hot">WebSockets</span><span>Node.js</span><span>Python APIs</span></div>
+      </div></div>
+      <div class="reveal" style="--d:0ms"><div class="tilt">
+        <h3 class="pop">Database</h3>
+        <div class="pills pop"><span class="hot">Firebase Firestore</span><span>MongoDB</span><span>MySQL</span><span>MariaDB</span></div>
+      </div></div>
+      <div class="reveal" style="--d:90ms"><div class="tilt">
+        <h3 class="pop">Tools & Integrations</h3>
+        <div class="pills pop"><span>Git</span><span>Figma</span><span class="hot">Razorpay</span><span class="hot">DXF Rendering</span><span>Excel/PDF/CSV</span><span>Data Visualization</span></div>
+      </div></div>
+      <div class="reveal" style="--d:180ms"><div class="tilt">
+        <h3 class="pop">Architecture</h3>
+        <div class="pills pop"><span class="hot">Feature-based Structure</span><span class="hot">Repository Pattern</span><span>Service Layers</span><span>Typed Models</span></div>
+      </div></div>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
 <section id="experience">
-  <div class="section-label reveal">work history</div>
-  <h2 class="section-title reveal">Where I've <em>built things</em></h2>
-  <div class="exp-timeline">
-    <div class="exp-item reveal">
-      <div class="exp-dot"></div>
-      <div class="exp-body">
-        <div class="exp-header">
-          <div>
-            <div class="exp-role">Software Developer</div>
-            <div class="exp-role" style="font-size:.95rem;font-weight:500;color:var(--violet-light)">DITS</div>
-          </div>
-          <div class="exp-date">April 2024 – Present</div>
-        </div>
-        <ul class="exp-bullets">
+  <div class="wrap">
+    <p class="label reveal">Work history</p>
+    <h2 class="reveal">Where I've <em>built things</em></h2>
+    <div class="timeline">
+      <div class="beam"></div>
+      <div class="job reveal"><div class="tilt">
+        <div class="job-head"><div><h3>DITS</h3><strong>Software Developer</strong></div><time>April 2024 – Present</time></div>
+        <ul>
           <li>Built Base Kitchen — a full kitchen operations platform for restaurant chains — covering everything from ingredient procurement and inventory to production batches, sales checkout, and order tracking across 15 modules. Integrated 25+ authenticated REST endpoints and contributed to the Python backend for auth, validation, and business logic.</li>
           <li>Built BEAM, an IoT smart lighting management dashboard, integrating 60+ API routes for real-time RGB control, sensor monitoring, and energy analytics. The trickiest part was building interactive DXF floor-plan visualization with polygon-mapped equipment coordinates and heatmap-style zone status — something I'd never done before and had to figure out from scratch.</li>
           <li>Worked as a primary contributor on The CA Office — a large-scale business platform with 17 modules and 200+ API definitions spanning timesheets, CRM, accounting, procurement, and investment management. Integrated WebSocket-based live market feeds, Razorpay payments, and CSV/Excel/PDF report exports.</li>
           <li>Across all three products, I architected the codebase the same way: feature-based folder structure, state management with Riverpod, repository/service layers, typed models, and centralized error handling — so the codebase stays readable as it grows.</li>
+          <li>Also worked on AutomHR, an HR and payroll platform, and Akshay Kamlesh Foods, a cloud kitchen order system, including Python API work with FastAPI and Flask.</li>
         </ul>
-      </div>
-    </div>
-    <div class="exp-item reveal">
-      <div class="exp-dot cyan"></div>
-      <div class="exp-body">
-        <div class="exp-header">
-          <div>
-            <div class="exp-role">Software Developer Intern</div>
-            <div class="exp-role" style="font-size:.95rem;font-weight:500;color:var(--cyan)">Futurehire</div>
-          </div>
-          <div class="exp-date">Nov 2023 – March 2024</div>
-        </div>
-        <ul class="exp-bullets">
+      </div></div>
+      <div class="job reveal"><div class="tilt">
+        <div class="job-head"><div><h3>Futurehire</h3><strong>Software Developer Intern</strong></div><time>Nov 2023 – March 2024</time></div>
+        <ul>
           <li>My first real production experience — I was given ownership of features end-to-end at a hiring-tech startup, which meant no hand-holding. I designed the UI, built it in Flutter, integrated the APIs, tested it, and pushed it to production myself.</li>
           <li>Working at a startup this early forced me to get comfortable with ambiguity fast — requirements changed, deadlines were tight, and I had to make technical decisions independently. It's where I learned that shipping imperfect software on time beats perfect software too late.</li>
         </ul>
-      </div>
+      </div></div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
 <section id="projects">
-  <div class="section-label reveal">selected work</div>
-  <h2 class="section-title reveal">Things I've <em>shipped</em></h2>
-  <div class="projects-grid">
-
-    <div class="project-card reveal">
-      <div class="project-card-top">
-        <div class="project-num">01</div>
-        <a href="https://supply.theoterra.com/" target="_blank" class="project-live">Live</a>
+  <div class="wrap">
+    <p class="label reveal">Selected work</p>
+    <h2 class="reveal">Things I've <em>shipped</em></h2>
+    <article class="project" style="--n:0"><div class="reveal"><div class="tilt">
+      <div class="pop">
+        <small>01 / Operations</small>
+        <h3>Base Kitchen</h3>
+        <p class="tag">Kitchen Operations Platform</p>
+        <a class="live" href="https://supply.theoterra.com/" target="_blank" rel="noopener">Visit live ↗</a>
+        <div class="stack"><span>Flutter</span><span>Dart</span><span>Riverpod</span><span>Python</span><span>REST APIs</span><span>Flutter Web</span></div>
       </div>
-      <div class="project-body">
-        <div class="project-name">Base Kitchen</div>
-        <div class="project-tagline">Kitchen Operations Platform</div>
-        <ul class="project-bullets">
+      <ul>
           <li>15 feature modules — inventory, procurement, recipes, production batches, sales, checkout, and order tracking.</li>
           <li>Integrated 25+ authenticated REST endpoints with Riverpod, typed models, and browser-based session persistence.</li>
           <li>Role- and branch-based access control, Excel exports, image uploads, and order-status workflows.</li>
           <li>Contributed to Python API development for validation, business logic, and authentication.</li>
-        </ul>
-        <div class="project-stack">
-          <span class="stack-tag">Flutter</span>
-          <span class="stack-tag">Dart</span>
-          <span class="stack-tag">Riverpod</span>
-          <span class="stack-tag">Python</span>
-          <span class="stack-tag">REST APIs</span>
-          <span class="stack-tag">Flutter Web</span>
-        </div>
+      </ul>
+    </div></div></article>
+    <article class="project" style="--n:1"><div class="reveal"><div class="tilt">
+      <div class="pop">
+        <small>02 / IoT</small>
+        <h3>BEAM</h3>
+        <p class="tag">Smart Lighting &amp; Energy Analytics Platform</p>
+        <a class="live" href="http://beam.zapptrix.com:8080/" target="_blank" rel="noopener">Visit live ↗</a>
+        <div class="stack"><span>Flutter Web</span><span>Riverpod</span><span>DXF Rendering</span><span>Data Viz</span><span>IoT</span></div>
       </div>
-    </div>
-
-    <div class="project-card reveal">
-      <div class="project-card-top">
-        <div class="project-num">02</div>
-        <a href="http://beam.zapptrix.com:8080/" target="_blank" class="project-live">Live</a>
-      </div>
-      <div class="project-body">
-        <div class="project-name">BEAM</div>
-        <div class="project-tagline">Smart Lighting & Energy Analytics Platform</div>
-        <ul class="project-bullets">
+      <ul>
           <li>IoT dashboard across 14 feature areas — luminaires, sensors, alerts, energy savings, and analytics.</li>
           <li>Integrated 60+ API routes for RGB controls, scenes, sensor monitoring, floor plans, and energy metrics.</li>
           <li>Interactive DXF floor-plan visualization with polygon mapping, equipment coordinates, and heatmap-style status.</li>
           <li>Dynamic server discovery, analytics charts, multi-select filters, and paginated data views.</li>
-        </ul>
-        <div class="project-stack">
-          <span class="stack-tag">Flutter Web</span>
-          <span class="stack-tag">Riverpod</span>
-          <span class="stack-tag">DXF Rendering</span>
-          <span class="stack-tag">Data Viz</span>
-          <span class="stack-tag">IoT</span>
-        </div>
+      </ul>
+    </div></div></article>
+    <article class="project" style="--n:2"><div class="reveal"><div class="tilt">
+      <div class="pop">
+        <small>03 / Finance</small>
+        <h3>The CA Office</h3>
+        <p class="tag">Business Operations &amp; Investment Platform</p>
+        <a class="live" href="https://thecaoffice.com/" target="_blank" rel="noopener">Visit live ↗</a>
+        <div class="stack"><span>Flutter Web</span><span>WebSockets</span><span>Razorpay</span><span>Riverpod</span><span>REST APIs</span></div>
       </div>
-    </div>
-
-    <div class="project-card reveal">
-      <div class="project-card-top">
-        <div class="project-num">03</div>
-        <a href="https://thecaoffice.com/" target="_blank" class="project-live">Live</a>
-      </div>
-      <div class="project-body">
-        <div class="project-name">The CA Office</div>
-        <div class="project-tagline">Business Operations & Investment Platform</div>
-        <ul class="project-bullets">
+      <ul>
           <li>17 operational modules and 200+ API definitions — timesheets, CRM, procurement, accounting, and investment management.</li>
           <li>WebSocket-based market updates, interactive financial charts, and Razorpay payment integration.</li>
           <li>CSV/Excel/PDF report exports, file uploads, and responsive web interfaces for complex workflows.</li>
           <li>Contributed to backend API development and production server deployment.</li>
-        </ul>
-        <div class="project-stack">
-          <span class="stack-tag">Flutter Web</span>
-          <span class="stack-tag">WebSockets</span>
-          <span class="stack-tag">Razorpay</span>
-          <span class="stack-tag">Riverpod</span>
-          <span class="stack-tag">REST APIs</span>
-        </div>
+      </ul>
+    </div></div></article>
+    <article class="project" style="--n:3"><div class="reveal"><div class="tilt">
+      <div class="pop">
+        <small>04 / HR Tech</small>
+        <h3>AutomHR</h3>
+        <p class="tag">HR &amp; Payroll Platform · v2</p>
+        
+        <a class="live" href="https://v2.automhr.com/" target="_blank" rel="noopener">Visit live ↗</a>
+        <div class="stack"><span>Flutter</span><span>Dart</span><span>Python</span><span>FastAPI</span><span>MariaDB</span><span>Docker</span></div>
       </div>
-    </div>
-
+      <ul>
+          <li>Multi-tenant HR platform: a Flutter app on an async Python (FastAPI) API with MariaDB, run with Docker.</li>
+          <li>Covers hiring, employee records, org chart, attendance, leave, appraisals and exit.</li>
+          <li>Payroll and payouts, approvals, custom reports, letters and e-signing.</li>
+          <li>Python side: SQLAlchemy, Alembic migrations, token sign-in, and PDF and Excel generation.</li>
+          <li>Built-in MCP endpoint that connects AI assistants such as Claude.</li>
+      </ul>
+    </div></div></article>
+    <article class="project" style="--n:4"><div class="reveal"><div class="tilt">
+      <div class="pop">
+        <small>05 / Food Tech</small>
+        <h3>Akshay Kamlesh Foods</h3>
+        <p class="tag">Cloud Kitchen Order &amp; Operations System</p>
+        <a class="live" href="https://mat.ditscentre.in/akf/" target="_blank" rel="noopener">Visit live ↗</a>
+        <div class="stack"><span>Flutter Web</span><span>Dart</span><span>Python</span><span>Flask</span><span>MariaDB</span><span>Docker</span></div>
+      </div>
+      <ul>
+          <li>Order system for a Mumbai cloud kitchen: turns WhatsApp orders into kitchen lists, packing, delivery, payments and reports.</li>
+          <li>Event catering with quantity rules, staffing sheets, requisitions and purchase orders.</li>
+          <li>GST invoicing, delivery slips and kitchen order tickets, with an audit trail and role-based access.</li>
+          <li>Flutter Web app on a Python (Flask) JSON API and MariaDB, deployed with Docker Compose and nginx.</li>
+          <li>A Python MCP server lets AI assistants preview and create orders, with confirmation before anything is saved.</li>
+      </ul>
+    </div></div></article>
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact">
-  <div class="contact-inner">
-    <div class="section-label reveal">get in touch</div>
-    <h2 class="section-title reveal">Let's <em>work together</em></h2>
-    <p class="contact-sub reveal">
-      I'm currently open to Software Developer roles. If you're building something interesting or just want to talk tech, I'd love to hear from you.
-    </p>
-    <div class="contact-links reveal">
-      <a href="mailto:yatmesh2001@gmail.com" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-        yatmesh2001@gmail.com
-      </a>
-      <a href="https://www.linkedin.com/in/yatmesh-redkar-a66463208" target="_blank" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-        LinkedIn
-      </a>
-      <a href="https://github.com/yatmeshR" target="_blank" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-        GitHub
-      </a>
-      <a href="tel:+917972314099" class="contact-link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        +91-7972314099
-      </a>
+  <div class="wrap">
+    <p class="label reveal">Get in touch</p>
+    <h2 class="reveal">Let's <em>work together</em></h2>
+    <p class="sub reveal">I'm currently open to Software Developer roles. If you're building something interesting or just want to talk tech, I'd love to hear from you.</p>
+    <div class="contacts reveal">
+      <a class="cta" href="mailto:yatmesh2001@gmail.com">yatmesh2001@gmail.com ↗</a>
+      <a class="ghost" href="https://www.linkedin.com/in/yatmesh-redkar-a66463208" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="ghost" href="https://github.com/yatmeshR" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="ghost" href="tel:+917972314099">+91-7972314099 ↗</a>
     </div>
   </div>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="horizon" aria-hidden="true"></div>
 </section>
+</main>
 
-<!-- FOOTER -->
-<footer>
-  <p>Designed & built by <span>Yatmesh Redkar</span> · 2024 · Software Developer</p>
-</footer>
-
-<script>
-  // NAV scroll class
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 40);
-  });
-
-  // Typewriter effect
-  const roles = [
-    'Software Developer',
-    'Full-Stack Developer',
-    'UI/UX Engineer',
-    'Mobile App Developer',
-    'API Integration Expert',
-  ];
-  const tw = document.getElementById('typewriter');
-  let roleIdx = 0, charIdx = 0, deleting = false;
-  function typeStep() {
-    const current = roles[roleIdx];
-    if (!deleting) {
-      charIdx++;
-      tw.innerHTML = current.slice(0, charIdx) + '<span class="cursor"></span>';
-      if (charIdx === current.length) { deleting = true; setTimeout(typeStep, 1800); return; }
-    } else {
-      charIdx--;
-      tw.innerHTML = current.slice(0, charIdx) + '<span class="cursor"></span>';
-      if (charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; }
-    }
-    setTimeout(typeStep, deleting ? 45 : 85);
-  }
-  typeStep();
-
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        // stagger siblings
-        const siblings = [...entry.target.parentElement.querySelectorAll('.reveal:not(.visible)')];
-        const idx = siblings.indexOf(entry.target);
-        setTimeout(() => entry.target.classList.add('visible'), idx * 80);
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => io.observe(el));
-</script>
+<footer>Designed &amp; built by Yatmesh Redkar · 2026</footer>
+<script src="assets/scene.js"></script>
+<script src="assets/main.js"></script>
 </body>
 </html>
